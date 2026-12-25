@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f4ef">
+  <meta name="description" content="可操作的大樓電梯模擬器：12 層樓、三台電梯和即時乘客統計。">
+  <title>大樓電梯模擬 | LIFT / 12</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700;800&family=Noto+Sans+TC:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="simulation.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <main class="page-shell">
+    <header class="topbar">
+      <a class="brand" href="#top" aria-label="LIFT Twelve 首頁">
+        <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span>
+        <span class="brand-name">LIFT<span class="brand-slash">/</span>12</span>
+      </a>
+      <div class="topbar-meta"><span class="live-dot"></span><span>BUILDING OPERATIONS</span><span class="meta-divider">/</span><span>WEB SIMULATOR</span></div>
+      <a class="topbar-link" href="#how-to-use">操作方式 <span aria-hidden="true">↓</span></a>
+    </header>
+
+    <section class="intro" id="top">
+      <div>
+        <p class="eyebrow">12 FLOORS <span>·</span> 03 ELEVATORS <span>·</span> CAPACITY 10</p>
+        <h1>大樓電梯<span>模擬</span></h1>
+        <p class="intro-copy">掌握每一趟行程。新增乘客、查看派梯，觀察整棟大樓的即時運行。</p>
+      </div>
+      <div class="simulation-controls">
+        <div class="running-label"><span class="running-light" id="running-light"></span><span id="running-state">模擬運行中</span></div>
+        <button class="button button-secondary" id="pause-button" type="button">暫停</button>
+        <button class="icon-button" id="return-button" type="button" title="立即讓所有電梯回到 1F" aria-label="讓所有電梯回到 1F"><span aria-hidden="true">↧</span><span>電梯回 1F</span></button>
+      </div>
+    </section>
+
+    <section class="stats-grid" aria-label="模擬統計">
+      <article class="stat-card"><span class="stat-label">模擬時間 <span class="stat-unit">TIME UNITS</span></span><strong id="time-stat">000</strong><span class="stat-foot">每個時間單位 = 1 秒</span></article>
+      <article class="stat-card"><span class="stat-label">系統乘客 <span class="stat-unit">POPULATION</span></span><strong id="population-stat">0<span class="stat-total"> / 150</span></strong><span class="stat-foot" id="population-foot">候車 0 · 搭乘 0 · 樓層停留 0</span></article>
+      <article class="stat-card stat-card-accent"><span class="stat-label">平均候車時間 <span class="stat-unit">AVG. WAIT</span></span><strong id="average-stat">0.0<span class="stat-suffix"> 單位</span></strong><span class="stat-foot" id="boarding-foot">依已完成的搭乘呼叫計算</span></article>
+      <article class="stat-card"><span class="stat-label">累計使用量 <span class="stat-unit">FLEET USAGE</span></span><strong id="usage-stat">0</strong><span class="stat-foot">三台電梯使用量合計</span></article>
+    </section>
+
+    <section class="workspace-grid">
+      <section class="panel building-panel" aria-labelledby="building-heading">
+        <header class="panel-heading">
+          <div><p class="section-index">01 <span>/</span> LIVE VIEW</p><h2 id="building-heading">大樓運行狀態</h2></div>
+          <div class="building-key"><span><i class="key-car"></i>電梯所在樓層</span><span><i class="key-wait"></i>候車人數</span><span><i class="key-stay"></i>樓層停留人數</span></div>
+        </header>
+        <div class="shaft-head" aria-hidden="true"><div class="floor-head">樓層</div><div class="shaft-title">ELEVATOR SHAFTS <span>／</span></div><div class="floor-traffic-head">樓層人流</div></div>
+        <div class="building" id="building" aria-label="12 層大樓和三台電梯即時位置"></div>
+        <div class="building-legend"><span><kbd>0–9</kbd> 車內人數</span><span><kbd>A</kbd> 滿載 10 人</span><span><kbd>↑ ↓</kbd>移動方向</span><span><kbd>■</kbd>停靠中</span></div>
+      </section>
+
+      <aside class="side-column">
+        <section class="panel call-panel" aria-labelledby="call-heading">
+          <header class="panel-heading compact-heading"><div><p class="section-index">02 <span>/</span> FLOOR CALL</p><h2 id="call-heading">新增候車乘客</h2></div><span class="call-icon" aria-hidden="true">＋</span></header>
+          <p class="panel-description">選擇乘客所在樓層，系統會隨機安排不同的目的地。</p>
+          <div class="floor-picker" id="floor-picker" aria-label="選擇乘客所在樓層"></div>
+          <p class="capacity-note"><span class="capacity-dot"></span><span id="capacity-note">尚可新增 150 位乘客</span></p>
+        </section>
+
+        <section class="panel elevators-panel" aria-labelledby="elevators-heading">
+          <header class="panel-heading compact-heading"><div><p class="section-index">03 <span>/</span> THE FLEET</p><h2 id="elevators-heading">電梯資訊</h2></div><span class="fleet-count">03 UNITS</span></header>
+          <div class="elevator-list" id="elevator-list"></div>
+        </section>
+
+        <section class="panel activity-panel" aria-labelledby="activity-heading">
+          <header class="panel-heading compact-heading"><div><p class="section-index">04 <span>/</span> EVENT LOG</p><h2 id="activity-heading">即時事件</h2></div><button id="remove-button" class="remove-button" type="button" title="移除最早加入系統的乘客">移除乘客 <span>−</span></button></header>
+          <ol class="activity-list" id="activity-list" aria-live="polite"></ol>
+        </section>
+      </aside>
+    </section>
+
+    <section class="lower-grid">
+      <section class="panel waiting-panel" aria-labelledby="waiting-heading">
+        <header class="panel-heading compact-heading"><div><p class="section-index">05 <span>/</span> WAITING QUEUE</p><h2 id="waiting-heading">候車隊列</h2></div><span class="small-total" id="waiting-total">0 WAITING</span></header>
+        <div class="queue-wrap" id="waiting-list"></div>
+      </section>
+      <section class="panel time-panel" aria-labelledby="time-heading">
+        <header class="panel-heading compact-heading"><div><p class="section-index">06 <span>/</span> PASSENGER TIME</p><h2 id="time-heading">乘客累計時間</h2></div><span class="time-unit-tag">PASSENGER × TIME</span></header>
+        <div class="time-bars" id="time-bars"></div>
+      </section>
+    </section>
+
+    <section class="panel guide-panel" id="how-to-use" aria-labelledby="guide-heading">
+      <header class="panel-heading compact-heading"><div><p class="section-index">07 <span>/</span> QUICK GUIDE</p><h2 id="guide-heading">操作方式</h2></div><span class="time-unit-tag">ONE TICK = ONE SECOND</span></header>
+      <div class="guide-grid">
+        <p><kbd>1–9</kbd> <kbd>A–C</kbd><span>在該樓層新增乘客，目的樓層隨機選擇。</span></p>
+        <p><kbd>−</kbd><span>移除最早加入系統的一位乘客。</span></p>
+        <p><kbd>R</kbd><span>讓三台電梯立即回到 1F；乘客和統計保留。</span></p>
+        <p><kbd>Space</kbd><span>暫停或繼續；也可使用上方控制按鈕。</span></p>
+      </div>
+      <p class="guide-note">電梯移動中途只為車內下車乘客停靠。候車時間平均值依每次已完成上車時計算，樓層停留的 20% 分支可前往 2F 至 BF。</p>
+    </section>
+
+    <footer class="page-footer"><span>大樓電梯模擬 <span class="footer-separator">·</span> 單位運行時間為 1 秒 <span class="footer-separator">·</span> 上限 150 位乘客</span><span class="keyboard-help"><kbd>1–9</kbd> / <kbd>A–C</kbd> 新增 <span>·</span> <kbd>-</kbd> 移除 <span>·</span> <kbd>R</kbd> 回 1F <span>·</span> <kbd>Space</kbd> 暫停</span></footer>
+  </main>
+</body>
+</html>
