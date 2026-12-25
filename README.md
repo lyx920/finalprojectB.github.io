@@ -16,9 +16,9 @@ FinalB 是以 C++17 編寫的互動式終端機模擬。大樓有 1F 至 CF 共 
 
 ### 發佈至 GitHub Pages
 
-1. 將 `FinalB` 推送到 GitHub 上名為 `FinalB` 的儲存庫，預設分支設為 `main`。
+1. 儲存庫網址：<https://github.com/lyx920/finalprojectB.github.io>。預設分支為 `main`。
 2. 在儲存庫的 **Settings → Pages → Build and deployment → Source** 選擇 **GitHub Actions**。
-3. 推送 `.github/workflows/pages.yml` 後，至 **Actions** 檢視 `Publish elevator simulator` 工作；部署完成後，Pages 網址會顯示在該工作記錄及 **Settings → Pages** 頁面。預設的網址格式為 `https://<GitHub 使用者名稱>.github.io/FinalB/`。
+3. 推送 `.github/workflows/pages.yml` 後，至 **Actions** 檢視 `Publish elevator simulator` 工作；部署完成後，Pages 網址會顯示在該工作記錄及 **Settings → Pages** 頁面。此專案的預期網址為 <https://lyx920.github.io/finalprojectB.github.io/>。
 
 部署只需要 `web/` 內的瀏覽器檔案；原本的 C++ 終端機版本也會一併保留在 GitHub 儲存庫。
 
