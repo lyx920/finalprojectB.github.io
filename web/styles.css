@@ -69,6 +69,7 @@ h2 { margin: 5px 0 0; font-size: 16px; font-weight: 600; letter-spacing: -.025em
 .building-key .key-wait { background: #d49b55; }
 .building-key .key-stay { background: #bcc8bb; }
 .shaft-head { display: grid; grid-template-columns: 70px repeat(3, minmax(0, 1fr)) 146px; gap: 7px; align-items: center; padding: 14px 9px 7px; color: #90968e; font: 9px var(--mono); letter-spacing: .07em; }
+.floor-head > span { display: block; margin-top: 3px; color: #879882; font: 8px var(--sans); letter-spacing: 0; }
 .shaft-title { grid-column: 2 / 5; padding-left: 4px; text-align: center; }
 .shaft-title span { color: #c4c7be; }
 .floor-head, .floor-traffic-head { font-family: var(--sans); letter-spacing: 0; }
@@ -77,9 +78,17 @@ h2 { margin: 5px 0 0; font-size: 16px; font-weight: 600; letter-spacing: -.025em
 .floor-row { min-height: 37px; display: grid; grid-template-columns: 70px repeat(3, minmax(0, 1fr)) 146px; gap: 7px; align-items: center; padding: 3px 9px; border-bottom: 1px solid #eeeee9; transition: background .18s; }
 .floor-row:last-child { border-bottom: 0; }
 .floor-row.has-waiting { background: #fffaf2; }
+.floor-row.ground-floor { position: relative; min-height: 42px; border-bottom: 2px solid #75a080; background: #eff5ed; }
+.ground-floor .shaft-cell { background: #eaf1e8; }
 .floor-name { display: flex; align-items: center; gap: 6px; color: #4a554c; font: 500 11px var(--mono); }
 .floor-row:has(.ground-tag) .floor-name { color: var(--deep-green); }
-.ground-tag { padding: 2px 4px; border-radius: 2px; background: var(--pale-green); color: #4f8a65; font: normal 7px var(--mono); letter-spacing: .06em; }
+.ground-tag { padding: 3px 4px; border: 1px solid #cfdfce; border-radius: 2px; background: #fff; color: #34754c; font: 500 7px var(--mono); letter-spacing: .025em; }
+.building-base { min-height: 23px; display: flex; align-items: center; justify-content: space-between; padding: 0 10px; border-radius: 0 0 3px 3px; background: #e8efe6; color: #69806b; font: 8px var(--mono); letter-spacing: .05em; }
+.building-base > span { display: inline-flex; align-items: center; gap: 6px; }
+.building-base i { width: 6px; height: 6px; border-radius: 50%; background: #548363; }
+.building-base strong { padding: 2px 5px; border-radius: 2px; background: #327c5b; color: #fff; font: 500 8px var(--mono); }
+.building-base > span + span { color: #8c988a; font-family: var(--sans); letter-spacing: 0; }
+.building-base b { color: #6a816b; font: 8px var(--mono); }
 .shaft-cell { position: relative; min-height: 29px; display: flex; justify-content: center; align-items: center; border-left: 1px solid #edeee8; border-right: 1px solid #edeee8; background: #f5f5f0; }
 .shaft-guide { position: absolute; left: 50%; top: -5px; bottom: -5px; width: 1px; background: #e9ebe4; }
 .lift-car { z-index: 1; width: 39px; height: 27px; display: flex; align-items: center; justify-content: center; gap: 5px; border: 1px solid #28694d; border-radius: 3px; background: #327c5b; box-shadow: 0 2px 5px #214c3020; color: #fff; animation: arrive .18s ease-out; }
@@ -201,11 +210,13 @@ kbd { padding: 2px 4px; border: 1px solid #e7e8e0; border-radius: 3px; backgroun
   .building-panel { padding: 13px 9px 10px; }
   .building-panel > .panel-heading { align-items: flex-start; flex-direction: column; gap: 9px; }
   .building-key { justify-content: flex-start; gap: 9px; font-size: 8px; }
-  .shaft-head, .floor-row { grid-template-columns: 40px repeat(3, minmax(28px, 1fr)) 89px; gap: 4px; padding-left: 5px; padding-right: 5px; }
+  .shaft-head, .floor-row { grid-template-columns: 50px repeat(3, minmax(28px, 1fr)) 89px; gap: 4px; padding-left: 5px; padding-right: 5px; }
   .shaft-head { padding-top: 12px; font-size: 8px; }
   .floor-row { min-height: 33px; }
   .floor-name { font-size: 9px; }
-  .ground-tag { display: none; }
+  .ground-tag { padding: 2px 3px; font-size: 6px; }
+  .floor-name { gap: 3px; }
+  .building-base { padding: 0 6px; font-size: 7px; }
   .shaft-cell { min-height: 27px; }
   .lift-car { width: 33px; height: 24px; gap: 4px; }
   .car-door { width: 10px; height: 14px; }

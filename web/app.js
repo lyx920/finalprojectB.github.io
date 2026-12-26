@@ -27,8 +27,8 @@
       carByFloor.get(car.floor).push(car);
     }
 
-    byId("building").innerHTML = floorNames.map((name, floor) => {
-      const actualFloor = floorNames.length - 1 - floor;
+    byId("building").innerHTML = [...floorNames].reverse().map((name) => {
+      const actualFloor = floorNames.indexOf(name);
       const cars = simulation.elevators.map((car) => {
         if (car.floor !== actualFloor) return `<div class="shaft-cell"><span class="shaft-guide"></span></div>`;
         const status = elevatorStatus(car);
@@ -37,7 +37,8 @@
       const waiting = simulation.waitQueues[actualFloor].length;
       const staying = simulation.stayingAtFloor(actualFloor);
       const highlighted = waiting > 0 ? "has-waiting" : "";
-      return `<div class="floor-row ${highlighted}" aria-label="${name}，候車 ${waiting} 人，樓層停留 ${staying} 人"><div class="floor-name"><span>${name}</span>${actualFloor === 0 ? '<i class="ground-tag">GROUND</i>' : ""}</div>${cars}<div class="floor-traffic"><span class="traffic-number waiting-number">${waiting}</span><span class="traffic-label">候車</span><span class="traffic-divider">/</span><span class="traffic-number staying-number">${staying}</span><span class="traffic-label">停留</span></div></div>`;
+      const ground = actualFloor === 0;
+      return `<div class="floor-row ${highlighted} ${ground ? "ground-floor" : ""}" aria-label="${name}${ground ? " 地面層 GROUND FLOOR" : ""}，候車 ${waiting} 人，樓層停留 ${staying} 人"><div class="floor-name"><span>${name}</span>${ground ? '<i class="ground-tag">GROUND</i>' : ""}</div>${cars}<div class="floor-traffic"><span class="traffic-number waiting-number">${waiting}</span><span class="traffic-label">候車</span><span class="traffic-divider">/</span><span class="traffic-number staying-number">${staying}</span><span class="traffic-label">停留</span></div></div>`;
     }).join("");
   }
 

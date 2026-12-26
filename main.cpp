@@ -124,11 +124,13 @@ public:
                   << " (時間單位/次)\n\n";
 
         std::cout << "                         大樓與電梯位置\n";
+        std::cout << "樓層由下至上: 1F (GROUND 地面層) → 2F → 3F → 4F → 5F → 6F → 7F → 8F → 9F → AF → BF → CF\n";
         std::cout << "+------+-------+-------+-------+----------------+\n";
         std::cout << "| 樓層 | 電梯 1| 電梯 2| 電梯 3| 候車 / 樓層停留 |\n";
         std::cout << "+------+-------+-------+-------+----------------+\n";
         for (int floor = kFloorCount - 1; floor >= 0; --floor) {
-            std::cout << "| " << std::setw(3) << floorName(floor) << "  |";
+            const std::string label = floor == 0 ? "1F GND" : floorName(floor);
+            std::cout << "| " << std::setw(6) << label << "|";
             for (const Elevator& elevator : elevators_) {
                 const std::string cell = elevator.floor == floor ? elevatorCell(elevator) : "       ";
                 std::cout << std::setw(7) << cell << "|";
@@ -136,7 +138,8 @@ public:
             std::cout << " " << std::setw(3) << waitQueues_[static_cast<std::size_t>(floor)].size()
                       << " / " << std::setw(3) << stayingAtFloor(floor) << "          |\n";
         }
-        std::cout << "+------+-------+-------+-------+----------------+\n\n";
+        std::cout << "+------+-------+-------+-------+----------------+\n";
+        std::cout << "GROUND FLOOR / BUILDING BASE                         1F\n\n";
 
         for (int index = 0; index < kElevatorCount; ++index) {
             const Elevator& elevator = elevators_[static_cast<std::size_t>(index)];
